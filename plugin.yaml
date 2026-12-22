@@ -1,0 +1,15 @@
+# Nina's personality in the car: how she attends, keeps what she promised, reads a situation and the people in it,
+# and wonders; under the car's director, where the role of whoever asks and whoever answers decides, and the car's
+# state decides how a question is put. A car plugin in the car's form (ivx-docs IVX-HMI §19): rules only, no module,
+# no view (her face is her own window) and no system part. The image carries it: default, and not removable.
+# The key her core in the car reads for the rules is nina-controller's to settle (s-3e1e6e3d); `skill.composition`
+# is the one that exists.
+name: personality
+version: 0.1.0
+kind: knowledge
+category: skills
+targets: [ivx]
+line: "Nina's personality in the car: what she attends to, what she promised, the people around her"
+skill:
+  composition: domains/composition.yaml   # her twelve members under the car's director; shipped built
+                                          # (domains/build), certified (certify.sh)

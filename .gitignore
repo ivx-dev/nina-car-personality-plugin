@@ -1,0 +1,8 @@
+# the metis loops' own state (records, sessions, scratch)
+/.metis/
+__pycache__/
+# the built composition IS shipped (domains/build/car.image.v-<image.golden>): a car has no compiler. Other builds
+# are not.
+domains/build/*
+!domains/build/car.build
+!domains/build/car.image.v-63276ebbe535/

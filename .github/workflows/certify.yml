@@ -1,0 +1,62 @@
+# The car personality's certification (certify.sh): its units as nina-narratives has them at the pin, its image
+# built with the pinned compiler, one of domains/image.golden's, built on the car's director, and the one it ships.
+# No LLM, no Nina: it costs nothing.
+name: certify
+
+on:
+  push:
+    branches: [main, 'car/*', 'ci-*']
+    paths-ignore: ['**/*.md', 'LICENSE', 'NOTICE']
+  pull_request:
+    paths-ignore: ['**/*.md', 'LICENSE', 'NOTICE']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: certify-${{ github.ref }}
+  cancel-in-progress: true
+
+# The compiler and the rules the image is certified with: a bump of either is a change to review (image.golden
+# with it). nina-narratives is pinned by commit, not by branch: the car's units are on roles/answerer until
+# s-0fb95164 lands, and after that the pin moves to a commit of main.
+env:
+  PIN_METIS_LANG: ff9f8af65408ac86c07d464e632c35f1d78cc15f
+  PIN_NINA_NARRATIVES: cb2fad90e103c603a4fa29f480132ef6f9c5adce
+
+jobs:
+  certify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: {path: nina-car-personality-plugin}
+      - uses: actions/checkout@v4
+        with: {repository: nina-ai-dev/nina-narratives, ref: '${{ env.PIN_NINA_NARRATIVES }}', path: nina-narratives}
+      - uses: actions/checkout@v4
+        with: {repository: metis-lang-dev/metis-lang, ref: '${{ env.PIN_METIS_LANG }}', path: perotheia-packages/metis-lang}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: metisc, kept between runs (by the pinned metis-lang)
+        id: metisc
+        uses: actions/cache@v4
+        with: {path: perotheia-packages/metis-lang/src/metisc, key: "metisc-ubuntu-24.04-${{ env.PIN_METIS_LANG }}"}
+      - name: metisc (OCaml, stdlib only)
+        if: steps.metisc.outputs.cache-hit != 'true'
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ocaml-nox
+          make -s -C perotheia-packages/metis-lang/src metisc
+      - name: the tools' own tests, and no machine's paths in the shipped build
+        working-directory: nina-car-personality-plugin
+        run: |
+          python3 -m unittest discover -s scripts -p 'test_*.py'
+          git ls-files -z domains/build | xargs -0 python3 scripts/build_paths.py check
+      - name: certify her personality for the car (its units, its image, its director)
+        env:
+          METISC: ${{ github.workspace }}/perotheia-packages/metis-lang/src/metisc
+          NINA_NARRATIVES: ${{ github.workspace }}/nina-narratives
+        run: bash nina-car-personality-plugin/certify.sh
+      - name: the build certify made is neutral too (its lock rebuilt here, under /home/runner)
+        working-directory: nina-car-personality-plugin
+        run: git ls-files -z domains/build | xargs -0 python3 scripts/build_paths.py check

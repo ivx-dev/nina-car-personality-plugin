@@ -1,0 +1,103 @@
+% taste_domain — the taste's lifted rules (nina-live, 2026-11-24; the user: "make the preferences
+% general, so the lifted Metis rules apply in any domain"). An instance includes this file and
+% completes its type: `offer`, the handles its domain can offer (music: the genres; a light: its
+% colours). The person's taste is not here: it is the semantic world's (semworld taste: items with
+% free tags, preferences per time of day and mood, the home's character as priors), and the host
+% reads it and asserts what it means now:
+%   favourite(O)   the offer liked most now                   (none: untasted)
+%   runner_up(O)   the next, other than the one active        (none: explore(O), one never tried)
+%   last_here(O)   the last offer at this time of day
+%   first_here(O)  nothing offered at this time of day yet:   (exactly one of the two)
+%                  the place's pick (its favourite, its mood's, its default)
+% and, after the fact, kept(O) (on long enough to count) or skipped(O) (left within moments),
+% which the host turns into the world's evidence for the very item. The instance turns ok and no
+% into its outcomes and adds what is its own (a request by name, a volume, a mood).
+catalog taste_domain 1.
+provenance text "the taste's lifted rules: something, something else, again, off, and the person's feedback" "2026-11-24".
+layers (dyn).
+types (offer).   % completed by the instance that includes this file (spec 12)
+
+namespace taste produce (dyn).
+
+pred idle : taste.
+pred active(offer) : taste.
+% One offer taking another's place (HOME-MODEL.md §8, "before and after in one rule"): a rule that named both the one
+% on and the one wanted was grounded over the offers squared (the music's mood_switch: 11,664 events). So the rule
+% that decides asks only that something is on, whatever it is, and names what is wanted; what is on then gives way
+% (give_way) and the wanted one takes over (take_over), in the same beat. While that goes on `on` is not there, and
+% every rule that reads or takes what is on asks `on` too: none comes in between, so the rules fire in the orders
+% they could fire in before, with the two halves after the rule that decided.
+pred on : taste.                  % something is on: beside active(O) whenever nothing is changing; idle stands alone
+pred next_on(offer) : taste.      % what takes over, once what is on has given way
+pred changing : taste.            % what is on gives way ...
+pred between : taste.           % ... and for a moment nothing is on
+pred favourite(offer) : taste.
+pred runner_up(offer) : taste.
+pred explore(offer) : taste.
+pred untasted : taste.
+pred last_here(offer) : taste.
+pred first_here(offer) : taste.   % no last time to claim (the office harness, 2026-12-08: "play the radio" on a fresh
+                                  % place answered "the jazz again, as last time at this hour")
+pred kept(offer) : taste.
+pred skipped(offer) : taste.
+
+pred cmd_something : taste.       % "something" (idle), "something else" (active)
+pred cmd_again : taste.           % "again", "the usual"
+pred cmd_off : taste.
+% The output's own state, whoever changed it (her, a hand on its switch, another app on its player): its host watches it
+% and asserts exactly one of the two at every beat, swapped when the output changes. going: it plays, it is lit (or
+% she has it on: her deed before the output answers); still: it does not. A closed pair, read with $ (no negation in
+% Metis): idle and active are what her rules did, going and still what the output does (nina-controller, 2026-12-18:
+% "is on" is the output's own state, so what was started outside her can be stopped by her).
+pred going : taste.
+pred still : taste.
+
+% why this offer: what the host is to start of it, so that no host reads a rule's name for it (adhoc-to-rules U1)
+type engaged_as {asked favoured another last_time to_begin of_mood}.
+pred engage(offer, engaged_as) : taste.   % the host: start offering O: the one asked for, the favourite, the other or the
+                                          % new one, the last at this time of day, the place's pick, the mood's pick
+pred release : taste.             % the host: stop
+pred learned(offer) : taste.      % the host: kept, evidence for the item
+pred forgot(offer) : taste.       % the host: skipped, evidence against it
+pred ok : taste.
+pred no : taste.
+
+stage serve {
+  %% Something you like now: {O}.
+  something [dyn] : cmd_something * idle * $favourite(O) -o active(O) * on * engage(O, favoured) * ok.
+  %% I don't know your taste for this yet: {O}, what was on last at this time.
+  something_new [dyn] : cmd_something * idle * $untasted * $last_here(O) -o active(O) * on * engage(O, last_time) * ok.
+  %% I don't know your taste for this yet: {O}, to begin with.
+  something_first [dyn] : cmd_something * idle * $untasted * $first_here(O) -o active(O) * on * engage(O, to_begin) * ok.
+  %% Something else you like: {O}.
+  something_else [dyn] : cmd_something * on * $runner_up(O) -o changing * next_on(O) * engage(O, another) * ok.
+  %% Something new: {O}. Keep it if you like it, and I'll remember.
+  something_new_one [dyn] : cmd_something * on * $explore(O) -o changing * next_on(O) * engage(O, another) * ok.
+  %% {O} again, as last time at this hour.
+  again [dyn] : cmd_again * idle * $last_here(O) -o active(O) * on * engage(O, last_time) * ok.
+  %% Nothing has played at this hour yet: {O}, to begin with.
+  again_first [dyn] : cmd_again * idle * $first_here(O) -o active(O) * on * engage(O, to_begin) * ok.
+  %% It is already on.
+  again_on [dyn] : cmd_again * $active(O) * $on -o no.
+  %% I turn it off.
+  off [dyn] : cmd_off * active(O) * on -o idle * release * ok.
+  %% I turn it off.
+  off_outside [dyn] : cmd_off * $idle * $going -o release * ok.
+  %% Nothing is on.
+  off_none [dyn] : cmd_off * $idle * $still -o no.
+
+  %% You kept {O} on: I'll remember you like it.
+  learn [dyn] : kept(O) * $active(O) * $on -o learned(O).
+  %% You moved on from {O} quickly: I'll remember that too.
+  unlearn [dyn] : skipped(O) -o forgot(O).
+  %% It was turned off before it counted.
+  kept_gone [dyn] : kept(O) * $idle -o ().
+
+  % ── one offer takes another's place: the two halves of every change (the deciding rule said what and why) ──
+  % Each has its line, as every rule must (metisc: doc-missing), and her runtime tells it as something noticed after
+  % the deciding rule's own line: two rows more for a change (nina-controller's wording, 2026-12-12).
+  %% {A} ends.
+  give_way [dyn] : changing * active(A) -o between.
+  %% {O} begins.
+  take_over [dyn] : between * next_on(O) -o active(O) * on.
+}
