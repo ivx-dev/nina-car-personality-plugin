@@ -58,6 +58,5 @@ image is rebuilt, and `image.golden`, the shipped build and the pin move togethe
 
 ## Status
 
-Built on branch `car/personality`. Nothing lands on main before the office test of 2026-12-23 is over, and the
-roles' own work in nina-narratives (branch `roles/answerer`) lands first: until then the pin is a commit of that
-branch. The manifest key the car's core reads for the rules is not settled yet.
+The rules are pinned at a commit of nina-narratives' main, where the roles' own work landed on 2026-12-23.
+The manifest key the car's core reads for the rules is not settled yet.
