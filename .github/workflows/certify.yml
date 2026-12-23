@@ -19,11 +19,11 @@ concurrency:
   cancel-in-progress: true
 
 # The compiler and the rules the image is certified with: a bump of either is a change to review (image.golden
-# with it). nina-narratives is pinned by commit, not by branch: the car's units are on roles/answerer until
-# s-0fb95164 lands, and after that the pin moves to a commit of main.
+# with it). nina-narratives is pinned by commit, not by branch: a commit of its main (s-0fb95164 landed on
+# 2026-12-23).
 env:
   PIN_METIS_LANG: ff9f8af65408ac86c07d464e632c35f1d78cc15f
-  PIN_NINA_NARRATIVES: cb2fad90e103c603a4fa29f480132ef6f9c5adce
+  PIN_NINA_NARRATIVES: 84b6352aa8c4f5814687e8454fe8908417b136d3
 
 jobs:
   certify:
