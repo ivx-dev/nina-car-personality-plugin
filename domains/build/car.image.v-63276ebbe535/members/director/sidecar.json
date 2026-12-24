@@ -1,7 +1,7 @@
 {
  "format": "metis-sidecar/1",
  "catalog": "director",
- "key": "4b5b99409f6fdecabb1f62e75a00b01f4139ad39029b8e5159e379979f85f821",
+ "key": "1d48d682d0561704d72145972cea4e3d9e26c9b4dfca3cc03afc6e45ffc6298d",
  "extensions": [],
  "init": {
   "fresh": 1,
@@ -2049,12 +2049,6 @@
    "kind": "clause",
    "stage": "act",
    "line": "The car is driven, or its state is not known: the question is said, with nothing to read or to touch."
-  },
-  {
-   "name": "unjudged",
-   "kind": "clause",
-   "stage": "act",
-   "line": "A deed on {K} is judged first here, and nothing that judges it is there: it is not done."
   },
   {
    "name": "status_reset",
@@ -11660,36 +11654,6 @@
      "target": null
     },
     {
-     "name": "unjudged",
-     "stage": "act",
-     "doc": "A deed on {K} is judged first here, and nothing that judges it is there: it is not done.",
-     "premises": [
-      {
-       "atom": "deed_due(K)",
-       "n": 1,
-       "kept": false
-      },
-      {
-       "atom": "judge_absent(K)",
-       "n": 1,
-       "kept": true
-      },
-      {
-       "atom": "judged_class(K)",
-       "n": 1,
-       "kept": false
-      }
-     ],
-     "effects": [
-      {
-       "atom": "not_judged(K)",
-       "n": 1,
-       "kept": false
-      }
-     ],
-     "target": null
-    },
-    {
      "name": "status_reset",
      "stage": "act",
      "doc": "The status of {D} changed on this boundary.",
@@ -13757,27 +13721,6 @@
      "args": []
     },
     {
-     "name": "deed_due",
-     "doc": "",
-     "args": [
-      "class"
-     ]
-    },
-    {
-     "name": "judge_absent",
-     "doc": "",
-     "args": [
-      "class"
-     ]
-    },
-    {
-     "name": "not_judged",
-     "doc": "",
-     "args": [
-      "class"
-     ]
-    },
-    {
      "name": "changed",
      "doc": "",
      "args": [
@@ -14058,9 +14001,6 @@
      "question_due",
      "ask_shown",
      "ask_spoken",
-     "deed_due",
-     "judge_absent",
-     "not_judged",
      "changed",
      "tick_s",
      "age_of"

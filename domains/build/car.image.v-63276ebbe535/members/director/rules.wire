@@ -311,9 +311,6 @@ P car car_state
 P question_due
 P ask_shown
 P ask_spoken
-P deed_due class
-P judge_absent class
-P not_judged class
 P changed domain
 P tick_s domain
 P age_of domain age
@@ -1545,10 +1542,6 @@ H holds_call
 h plugin
 h provider
 H interlocked
-H judged_class
-h climate
-h cooling
-h heating
 H keeps_always
 h member
 h owner
@@ -3075,7 +3068,6 @@ R 0 -1 1 not_their_yes ; v D deed K class W demander C via R role ; c confirm_gi
 R 0 -1 1 not_their_always ; v D deed K class W demander C via R role ; c confirm_always(D,K,C) ; o not_theirs(D,K,C) ; p ask_person(D,K,W) answerer(D,K,R) ; g answers(C) people_role(R) barred(R,D) applying(D,K)
 R 0 -1 1 put_shown ; v S car_state ; c question_due ; o ask_shown ; p car(S) ; g hands_free(S)
 R 0 -1 1 put_spoken ; v S car_state ; c question_due ; o ask_spoken ; p car(S) ; g hands_taken(S)
-R 0 -1 1 unjudged ; v K class ; c deed_due(K) ; o not_judged(K) ; p judge_absent(K) ; g judged_class(K)
 R 0 -1 1 status_reset ; v D domain A age ; c changed(D) age_of(D,A) ; o age_of(D,a0)
 R 0 -1 1 status_age ; v D domain A age B age ; c tick_s(D) age_of(D,A) ; o age_of(D,B) ; g older(A,B)
 I active(attention) 1 age_of(attention,a0) 1 age_of(commitments,a0) 1 age_of(curiosity,a0) 1 age_of(escalate,a0) 1 age_of(habits,a0) 1 age_of(music,a0) 1 age_of(persona,a0) 1 age_of(self_model,a0) 1 age_of(situations,a0) 1 age_of(social,a0) 1 age_of(temperament,a0) 1 age_of(timers,a0) 1 attention(attention) 1 fresh 1 inactive(commitments) 1 inactive(curiosity) 1 inactive(escalate) 1 inactive(habits) 1 inactive(music) 1 inactive(persona) 1 inactive(self_model) 1 inactive(situations) 1 inactive(social) 1 inactive(temperament) 1 inactive(timers) 1

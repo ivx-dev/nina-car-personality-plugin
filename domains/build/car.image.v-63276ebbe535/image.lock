@@ -1,14 +1,14 @@
 {
   "members": {
     "director": {
-      "bundle": "b1fb72696533",
-      "source": "384d33774db8a2612353861310c9865afca170f368e9133f6517e51f8f07a848",
+      "bundle": "6152ba212c52",
+      "source": "45270513c78c7ba783260f0fee4d50a3bd5976a9ca262297fda849661514f2f4",
       "host": "manifest",
       "dir": {
         "place": "dir",
         "path": "/build/car-personality-plugin/domains/director"
       },
-      "program": "4b5b99409f6fdecabb1f62e75a00b01f4139ad39029b8e5159e379979f85f821",
+      "program": "1d48d682d0561704d72145972cea4e3d9e26c9b4dfca3cc03afc6e45ffc6298d",
       "includes": [
         {
           "name": "../director_domain.llp",
@@ -250,18 +250,6 @@
           "place": "root",
           "path": "/build/car-personality-plugin/domains/ontology/policy/driving/facts.llp",
           "key": "1dbac374bd0f489fa851118fedb19cefd75bf9e7b0d61cb07f9de166ad430ff3"
-        },
-        {
-          "name": "ontology/policy/judging/judging.llp",
-          "place": "root",
-          "path": "/build/car-personality-plugin/domains/ontology/policy/judging/judging.llp",
-          "key": "c2062204768b76b5327daa556eebfe1e5d0621bb1756b7b6586601ca05df5231"
-        },
-        {
-          "name": "ontology/policy/judging/facts.llp",
-          "place": "root",
-          "path": "/build/car-personality-plugin/domains/ontology/policy/judging/facts.llp",
-          "key": "c213672c6cee8f8c43b8c7ebdc6842b7c8a3627f2da3227de052dab186fc3888"
         }
       ]
     },
@@ -874,5 +862,5 @@
     "std": "/build/metis-lang/iface",
     "home": "/build/car-personality-plugin/domains"
   },
-  "image": "5bdea8d8f1df8299f053f77fc88f59987a1bedf84d79d6e5fd312750336cc10e"
+  "image": "63276ebbe5359d072119555519268c7a42a11afbf258c9c2dbfa44a42ad63cf3"
 }

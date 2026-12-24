@@ -24,16 +24,14 @@ her personality at home. What the two share is their source: her rules in
 ## In the car her director is another
 
 At home anybody's yes to a held question counts. In a car she tells people apart by their seat, so her director
-takes her ontology without five of its rules and adds three units:
+takes her ontology without five of its rules and adds two units:
 
 - **authority**: the role of whoever asks, and of whoever answers a question she holds, decides whether it goes on;
-- **driving**: the car's state decides whether a question is shown or only said;
-- **judging**: which classes of deeds are judged before her director (heating, cooling, climate, and every class
-  under one of them). Her host does no deed of such a class while no package that judges it is loaded.
+- **driving**: the car's state decides whether a question is shown or only said.
 
 Her twelve members are the same as at home, file for file. An image of her personality built on the home's
 director would run in a car without roles. `scripts/built_on.py` tells the two apart by what the image's director
-has: every rule of the three units, and none of the five. What those rules are is read from nina-narratives, not
+has: every rule of the two units, and none of the five. What those rules are is read from nina-narratives, not
 typed here.
 
 That check catches a wrong build or a wrong plugin. It is no protection against somebody who writes the image:
