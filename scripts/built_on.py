@@ -3,8 +3,8 @@
 
     python3 scripts/built_on.py NINA_NARRATIVES DOMAINS IMAGE_DIR     exit 1, with the names, when it is not
 
-What the car's director is comes from nina-narratives, not from a list typed here: every rule of its two units for
-the car (ontology/policy/authority, ontology/policy/driving) is one of the director's rules, and every rule its
+What the car's director is comes from nina-narratives, not from a list typed here: every rule of its three units for
+the car (ontology/policy/authority, ontology/policy/driving, ontology/policy/judging) is one of the director's rules, and every rule its
 director hides from her ontology (the `hiding (...)` of its include line) is none of them. An image built on
 another director (her personality's at home) has the hidden rules and lacks the units' own.
 
@@ -16,7 +16,8 @@ import re
 import sys
 from pathlib import Path
 
-UNITS = ("ontology/policy/authority/authority.llp", "ontology/policy/driving/driving.llp")
+UNITS = ("ontology/policy/authority/authority.llp", "ontology/policy/driving/driving.llp",
+         "ontology/policy/judging/judging.llp")
 RULE = re.compile(r"^\s*([a-z][a-z0-9_]*)\s*\[[a-z]+\]\s*:", re.M)
 HIDING = re.compile(r'include\s+"ontology/ontology\.llp"\s+hiding\s*\(([^)]*)\)')
 

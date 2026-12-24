@@ -5,4 +5,4 @@ __pycache__/
 # are not.
 domains/build/*
 !domains/build/car.build
-!domains/build/car.image.v-63276ebbe535/
+!domains/build/car.image.v-5bdea8d8f1df/
